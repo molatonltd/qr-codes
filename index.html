@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Rolodex – Download on Google Play</title>
+  <meta name="description" content="Scan the QR code to download Smart Rolodex on Google Play. The smart way to manage your contacts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark:       #0a0e1a;
+      --bg-card:       #111827;
+      --bg-card-hover: #151e30;
+      --accent-green:  #01875f;
+      --accent-teal:   #00c896;
+      --accent-glow:   rgba(0, 200, 150, 0.18);
+      --text-primary:  #f0f4ff;
+      --text-muted:    #8b9ab3;
+      --border:        rgba(255, 255, 255, 0.07);
+      --radius:        20px;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+    }
+
+    /* Animated background orbs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    body::before {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #01875f, transparent 70%);
+      top: -120px; left: -100px;
+    }
+    body::after {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #1a73e8, transparent 70%);
+      bottom: -100px; right: -80px;
+      animation-duration: 15s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.08); }
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.04) inset,
+        0 30px 80px rgba(0,0,0,0.5),
+        0 0 60px var(--accent-glow);
+      animation: fadeUp 0.7s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* App logo at top */
+    .app-logo {
+      display: block;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 3px rgba(255,255,255,0.08),
+        0 8px 28px rgba(0,0,0,0.45),
+        0 0 30px rgba(1,135,95,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .app-logo:hover {
+      transform: scale(1.06) rotate(-3deg);
+      box-shadow:
+        0 0 0 3px rgba(255,255,255,0.14),
+        0 12px 36px rgba(0,0,0,0.55),
+        0 0 40px rgba(1,135,95,0.4);
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    /* QR code wrapper */
+    .qr-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 1.75rem;
+      padding: 18px;
+      background: #ffffff;
+      border-radius: 16px;
+      width: fit-content;
+      box-shadow:
+        0 0 0 4px rgba(255,255,255,0.06),
+        0 0 40px var(--accent-glow),
+        0 10px 30px rgba(0,0,0,0.4);
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .qr-wrapper:hover {
+      transform: scale(1.02);
+      box-shadow:
+        0 0 0 4px rgba(255,255,255,0.1),
+        0 0 60px rgba(0, 200, 150, 0.3),
+        0 15px 40px rgba(0,0,0,0.5);
+    }
+
+    #qrcode canvas,
+    #qrcode img {
+      display: block;
+      border-radius: 4px;
+    }
+
+    .scan-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .scan-hint::before,
+    .scan-hint::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* CTA — Google Play badge image */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+
+    .cta-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.55);
+      filter: brightness(1.06);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0) scale(1);
+    }
+
+    /* URL chip */
+    .url-chip {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: 6px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      font-family: monospace;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+
+    .url-chip:hover {
+      color: var(--text-primary);
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0.6;
+      animation: fadeUp 0.7s 0.3s cubic-bezier(.16,1,.3,1) both;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- App logo replacing the old green pill badge -->
+    <img
+      src="images/logo.jpg"
+      alt="Smart Rolodex logo"
+      class="app-logo"
+    />
+
+    <h1>Smart Rolodex</h1>
+    <p class="subtitle">Scan the QR code with your phone camera<br/>to download the app on Android.</p>
+
+    <div class="qr-wrapper">
+      <div id="qrcode"></div>
+    </div>
+
+    <p class="scan-hint">or tap the button below</p>
+
+    <!-- Official Google Play badge replacing the old styled button -->
+    <a
+      id="play-store-link"
+      class="cta-btn"
+      href="https://play.google.com/store/apps/details?id=com.smartrolodex.smart_rolodex"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img src="images/google_play_badge.png" alt="Get it on Google Play" />
+    </a>
+
+    <div class="url-chip">play.google.com/store/apps/details?id=com.smartrolodex.smart_rolodex</div>
+  </div>
+
+  <footer>Smart Rolodex &copy; 2026 &middot; All rights reserved</footer>
+
+  <script>
+    const PLAY_URL = "https://play.google.com/store/apps/details?id=com.smartrolodex.smart_rolodex";
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: PLAY_URL,
+      width: 220,
+      height: 220,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>
